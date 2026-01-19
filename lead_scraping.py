@@ -2,7 +2,7 @@ import tkinter as tk
 from tkinter import messagebox, filedialog, ttk
 import requests
 from bs4 import BeautifulSoup
-from serpapi import GoogleSearch
+from google_search_results import GoogleSearchResults
 import re
 import csv
 import matplotlib.pyplot as plt
@@ -29,13 +29,12 @@ def search_leads(query, num_pages, update_progress):
 
     for page in range(num_pages):
         params = {
-            "engine": "google",
             "q": query,
             "api_key": SERPAPI_KEY,
             "start": page * 10
         }
 
-        search = GoogleSearch(params)
+        search = GoogleSearchResults(params)
         results = search.get_dict()
 
         for result in results.get("organic_results", []):
